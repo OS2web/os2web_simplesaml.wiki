@@ -77,10 +77,29 @@ Params in config.php template that need to be adjusted:
 ...
 ```
 
-## Host file
+## 3. Alter host file
+
+### 3.1 Apache
 Add the following line to your host file:
 
 ```
 SetEnv SIMPLESAMLPHP_CONFIG_DIR /var/www/simplesamlphp/config
 Alias /simplesaml /var/www/vendor/simplesamlphp/simplesamlphp/www
+
+<Directory /var/www/vendor/simplesamlphp/simplesamlphp/www>
+   <IfModule !mod_authz_core.c>
+      # For Apache 2.2:
+      Order allow,deny
+      Allow from all
+   </IfModule>
+   <IfModule mod_authz_core.c>
+      # For Apache 2.4:
+      Require all granted
+   </IfModule>
+</Directory>
 ```
+
+# 4. Test SimpleSAML using SimpleSAML webinterface
+1. Open ```https://[installation]/simplesaml```
+2. Proceed with the login
+3. You should login successfully and see a list of the user attributes
